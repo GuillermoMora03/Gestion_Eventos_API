@@ -2,6 +2,7 @@ package com.gestion.eventos.api.mapper;
 
 import com.gestion.eventos.api.domain.Role;
 import com.gestion.eventos.api.domain.User;
+import com.gestion.eventos.api.exception.ResourceNotFoundException;
 import com.gestion.eventos.api.security.dto.RegisterDto;
 import com.gestion.eventos.api.repository.RoleRepository;
 import org.mapstruct.Mapper;
@@ -31,7 +32,7 @@ public abstract class UserMapper { //Porque cambiamos la interfaz por abstrac: R
             return roleRepository.findByName("ROLE_USER")
                     .map(Collections::singleton)
                     .orElseThrow(
-                            () -> new RuntimeException("Error: Rol 'ROLE_USER' no encontrado en la base de datos. " +
+                            () -> new ResourceNotFoundException("Error: Rol 'ROLE_USER' no encontrado en la base de datos. " +
                                     "Asegírate de que el rol ROLE_USER exista al inicar la aplicación.")
                     );
         }
@@ -40,7 +41,7 @@ public abstract class UserMapper { //Porque cambiamos la interfaz por abstrac: R
                 .map(
                         roleName -> roleRepository.findByName(roleName)
                                 .orElseThrow(
-                                        () -> new RuntimeException("Error: Rol no encontrado: " + roleName)
+                                        () -> new ResourceNotFoundException("Error: Rol no encontrado: " + roleName)
                                 ))
                 .collect(Collectors.toSet());
     }
