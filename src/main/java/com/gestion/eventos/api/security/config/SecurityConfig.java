@@ -39,8 +39,10 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth ->
                         auth
                                 .requestMatchers("/api/v1/auth/**").permitAll() // Con esto le decimos que cualquier ruta que empiece con api/v1/auth no necesita autenticacion
+                                .requestMatchers("/h2-console/**").permitAll()
                                 .anyRequest().authenticated() // En cambio aqui le decimos que las demas rutas necesitan autenticación
-                );
+                )
+                .headers(AbstractHttpConfigurer::disable);
         http.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class); //Es una forma de insertar un filtro personalizado
         return http.build();
     }
