@@ -33,4 +33,14 @@ public class User {
             inverseJoinColumns = @JoinColumn(name = "event_id")
     )
     private Set<Event> attendedEvents = new HashSet<>();
+
+    public void addAttendEvent(Event event){
+        this.attendedEvents.add(event);
+        event.getAttendees().add(this);
+    }
+
+    public void removeAttendedEvent(Event event){
+        this.attendedEvents.remove(event);
+        event.getAttendees().remove(this);
+    }
 }

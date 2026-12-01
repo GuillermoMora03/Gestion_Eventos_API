@@ -38,4 +38,14 @@ public class Event {
 
     @ManyToMany(mappedBy = "attendedEvents", fetch = FetchType.LAZY)
     private Set<User> attendees = new HashSet<>();
+
+    public void addSpeaker(Speaker speaker){
+        this.speakers.add(speaker);
+        speaker.getEvents().add(this);
+    }
+
+    public void removeSpeaker(Speaker speaker){
+        this.speakers.remove(speaker);
+        speaker.getEvents().remove(this);
+    }
 }
