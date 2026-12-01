@@ -1,8 +1,12 @@
 package com.gestion.eventos.api.data;
 
+import com.gestion.eventos.api.domain.Category;
 import com.gestion.eventos.api.domain.Role;
+import com.gestion.eventos.api.domain.Speaker;
 import com.gestion.eventos.api.domain.User;
+import com.gestion.eventos.api.repository.CategoryRepository;
 import com.gestion.eventos.api.repository.RoleRepository;
+import com.gestion.eventos.api.repository.SpeakerRepository;
 import com.gestion.eventos.api.repository.UserRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -21,6 +25,8 @@ public class DataLoader implements CommandLineRunner {
     private final UserRepository userRepository;
     private final RoleRepository roleRepository;
     private final PasswordEncoder passwordEncoder;
+    private final CategoryRepository categoryRepository;
+    private final SpeakerRepository speakerRepository;
 
 
     @Override
@@ -72,6 +78,25 @@ public class DataLoader implements CommandLineRunner {
 
             userRepository.save(regularUser);
             System.out.println("Usuario 'user' creado.");
+        }
+
+        if (categoryRepository.findByName("name").isEmpty()) {
+            Category category = new Category();
+            category.setName("Tecnología");
+            category.setDescription("Es un espacio para hablar de nuevas tecnologías");
+            categoryRepository.save(category);
+
+            System.out.println("Categoria: " + category.getName() + " creada.");
+        }
+
+        if (speakerRepository.findByEmail("email").isEmpty()) {
+            Speaker speaker = new Speaker();
+            speaker.setName("Guillermo");
+            speaker.setEmail("guillermo@example.com");
+            speaker.setBio("Guillermo");
+            speakerRepository.save(speaker);
+
+            System.out.println("Speaker: " + speaker.getName() + " creado.");
         }
 
     }
