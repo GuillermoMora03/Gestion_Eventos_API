@@ -3,7 +3,9 @@ package com.gestion.eventos.api.dto;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+import lombok.Data;
 
+@Data
 public class SpeakerRequestDto {
 
     @NotBlank(message = "El nombre del ponente no puede estar vacío.")
