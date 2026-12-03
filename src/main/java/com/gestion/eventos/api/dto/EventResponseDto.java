@@ -15,5 +15,5 @@ public class EventResponseDto {
     private Long categoryId;
     private String categoryName;
 
-    private Set<SpeakerResponseDto> speakersDto;
+    private Set<SpeakerResponseDto> speakers;
 }
