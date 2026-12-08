@@ -4,10 +4,14 @@ import com.gestion.eventos.api.domain.Category;
 import com.gestion.eventos.api.domain.Event;
 import com.gestion.eventos.api.domain.Speaker;
 import com.gestion.eventos.api.dto.EventRequestDto;
+import com.gestion.eventos.api.dto.EventResponseDto;
 import com.gestion.eventos.api.exception.ResourceNotFoundException;
 import com.gestion.eventos.api.mapper.EventMapper;
 import com.gestion.eventos.api.repository.EventRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -27,8 +31,19 @@ public class EventService implements IEventService{
 
     @Override
     @Transactional(readOnly = true)
-    public List<Event> findAll() {
-        return eventRepository.findAll();
+    public Page<EventResponseDto> findAll(String name, Pageable pageable) {
+        Page<Event> eventsPage;
+        if (name!=null && !name.trim().isEmpty()) {
+            eventsPage = eventRepository.findByNameContainingIgnoreCase(name, pageable);
+        } else {
+            eventsPage = eventRepository.findAll(pageable);
+        }
+
+        List<EventResponseDto> dtos = eventsPage.getContent().stream()
+                .map(eventMapper::toResponseDto)
+                .toList();
+
+        return new PageImpl<>(dtos, pageable, eventsPage.getTotalElements());
     }
 
     @Override
