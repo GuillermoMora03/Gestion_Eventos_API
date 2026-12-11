@@ -15,6 +15,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/v1/events")
 @RequiredArgsConstructor
@@ -22,6 +24,27 @@ public class EventController {
 
     private final IEventService eventService;
     private final EventMapper eventMapper;
+
+    @GetMapping("/problematic")
+    @PreAuthorize("hasAnyRole('ADMIN', 'USER')")
+    public ResponseEntity<List<Event>> getAllEventsProblematic(){
+        List<Event> events = eventService.getAllEventsAndTheirDetailsProblematic();
+        return ResponseEntity.ok(events);
+    }
+
+    @GetMapping("/optimized-join-fetch")
+    @PreAuthorize("hasAnyRole('ADMIN', 'USER')")
+    public ResponseEntity<List<Event>> getAllEventsAndTheirDetailsOptimizedWithJoinFetch(){
+        List<Event> events = eventService.getAllEventsAndTheirDetailsOptimizedWithJoinFetch();
+        return ResponseEntity.ok(events);
+    }
+
+    @GetMapping("/optimized/all-details")
+    @PreAuthorize("hasAnyRole('ADMIN', 'USER')")
+    public ResponseEntity<List<Event>> findAllWithDetails(){
+        List<Event> events = eventService.findAllWithDetails();
+        return ResponseEntity.ok(events);
+    }
 
     @GetMapping
     @PreAuthorize("hasAnyRole('ADMIN', 'USER')")

@@ -3,6 +3,7 @@ package com.gestion.eventos.api.service;
 import com.gestion.eventos.api.domain.Category;
 import com.gestion.eventos.api.domain.Event;
 import com.gestion.eventos.api.domain.Speaker;
+import com.gestion.eventos.api.domain.User;
 import com.gestion.eventos.api.dto.EventRequestDto;
 import com.gestion.eventos.api.dto.EventResponseDto;
 import com.gestion.eventos.api.exception.ResourceNotFoundException;
@@ -114,4 +115,54 @@ public class EventService implements IEventService{
         Event eventToDelete = this.findById(id);
         eventRepository.delete(eventToDelete);
     }
+
+    @Transactional(readOnly = true)
+    public List<Event> getAllEventsAndTheirDetailsProblematic(){
+        List<Event> events = eventRepository.findAll();
+
+        events.forEach(event -> {
+            event.getSpeakers().size();
+            event.getSpeakers().stream().map(Speaker::getName).collect(Collectors.toSet());
+            event.getCategory().getName();
+            event.getAttendedUsers().size();
+        });
+
+        return events;
+    }
+
+    @Transactional(readOnly = true)
+    public List<Event> getAllEventsAndTheirDetailsOptimizedWithJoinFetch(){
+        List<Event> events = eventRepository.findAllWithCategoryAndSpeakers();
+
+        events.forEach(event -> {
+            System.out.println("Event: " + event.getName());
+            System.out.println("Category: " + event.getCategory().getName());
+            System.out.println("Speaker: " + event.getSpeakers()
+            .stream().map(Speaker::getName)
+                    .collect(Collectors.joining(","))
+            );
+        });
+
+        return events;
+    }
+
+    public List<Event> findAllWithDetails(){
+        System.out.println("\n--- DEMO: findAllWithDetails ---");
+        List<Event> events = eventRepository.findAllWithDetails();
+        events.forEach(event -> {
+            System.out.println("Event: " + event.getName());
+            if (event.getCategory() != null) {
+                System.out.println("Category: " + event.getCategory().getName());
+            }
+            if (event.getSpeakers() != null && !event.getSpeakers().isEmpty()) {
+                System.out.println("Speakers: " + event.getSpeakers().stream().map(Speaker::getName).collect(Collectors.joining(",")));
+            }
+            if (event.getAttendedUsers() != null && !event.getAttendedUsers().isEmpty()) {
+                System.out.println("AttendedUsers: " + event.getAttendedUsers().stream().map(User::getUsername).collect(Collectors.joining(",")));
+            }
+        });
+
+        return events;
+    }
+
 }
