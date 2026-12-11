@@ -26,14 +26,23 @@ public class EventController {
     private final EventMapper eventMapper;
 
     @GetMapping("/problematic")
+    @PreAuthorize("hasAnyRole('ADMIN', 'USER')")
     public ResponseEntity<List<Event>> getAllEventsProblematic(){
         List<Event> events = eventService.getAllEventsAndTheirDetailsProblematic();
         return ResponseEntity.ok(events);
     }
 
     @GetMapping("/optimized-join-fetch")
+    @PreAuthorize("hasAnyRole('ADMIN', 'USER')")
     public ResponseEntity<List<Event>> getAllEventsAndTheirDetailsOptimizedWithJoinFetch(){
         List<Event> events = eventService.getAllEventsAndTheirDetailsOptimizedWithJoinFetch();
+        return ResponseEntity.ok(events);
+    }
+
+    @GetMapping("/optimized/all-details")
+    @PreAuthorize("hasAnyRole('ADMIN', 'USER')")
+    public ResponseEntity<List<Event>> findAllWithDetails(){
+        List<Event> events = eventService.findAllWithDetails();
         return ResponseEntity.ok(events);
     }
 
